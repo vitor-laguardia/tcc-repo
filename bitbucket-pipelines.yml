@@ -1,0 +1,118 @@
+pipelines:
+  branches:
+    main:
+      - step:
+          name: Build Application
+          script:
+            # ...
+      # After Build:
+      - parallel:
+          - step:
+              image: ghcr.io/puppeteer/puppeteer:23.4.1
+              name: Desktop Collections Test
+              script:
+                - yarn add jest -D
+                - export TEST_ENVIRONMENT="PRODUCTION"
+                - export DEVICE_TYPE=DESKTOP
+                - yarn jest tests/e2e/fixtures/collections.test.js
+
+          - step:
+              name: Desktop Search Test
+              image: ghcr.io/puppeteer/puppeteer:23.4.1
+              script:
+                - yarn add jest -D
+                - export DEVICE_TYPE=DESKTOP
+                - export TEST_ENVIRONMENT="PRODUCTION"
+                - yarn jest tests/e2e/fixtures/search.test.js
+
+          - step:
+              name: Desktop PDP Test
+              image: ghcr.io/puppeteer/puppeteer:23.4.1
+              script:
+                - yarn add jest -D
+                - export DEVICE_TYPE=DESKTOP
+                - export TEST_ENVIRONMENT="PRODUCTION"
+                - yarn jest tests/e2e/fixtures/products.test.js
+
+          - step:
+              name: Desktop Private Sale Login Test
+              image: ghcr.io/puppeteer/puppeteer:23.4.1
+              script:
+                - yarn add jest -D
+                - export DEVICE_TYPE=DESKTOP
+                - export TEST_ENVIRONMENT="PRODUCTION"
+                - yarn jest tests/e2e/fixtures/private-sale-login.test.js
+
+          - step:
+              name: Desktop Private Sale Subscription Banner Test
+              image: ghcr.io/puppeteer/puppeteer:23.4.1
+              script:
+                - yarn add jest -D
+                - export DEVICE_TYPE=DESKTOP
+                - export TEST_ENVIRONMENT="PRODUCTION"
+                - yarn jest tests/e2e/fixtures/private-sale-subscription-banner.test.js
+
+          - step:
+              name: Desktop Checkout Test
+              image: ghcr.io/puppeteer/puppeteer:23.4.1
+              script:
+                - yarn add jest -D
+                - export DEVICE_TYPE=DESKTOP
+                - export TEST_ENVIRONMENT="PRODUCTION"
+                - yarn jest tests/e2e/fixtures/checkout.test.js
+
+      - parallel:
+          - step:
+              image: ghcr.io/puppeteer/puppeteer:23.4.1
+              name: Mobile Collections Test
+              script:
+                - yarn add jest -D
+                - export TEST_ENVIRONMENT="PRODUCTION"
+                - export DEVICE_TYPE=MOBILE
+                - yarn jest tests/e2e/fixtures/collections.test.js
+
+          - step:
+              name: Mobile Search Test
+              image: ghcr.io/puppeteer/puppeteer:23.4.1
+              script:
+                - yarn add jest -D
+                - export DEVICE_TYPE=MOBILE
+                - export TEST_ENVIRONMENT="PRODUCTION"
+                - yarn jest tests/e2e/fixtures/search.test.js
+
+          - step:
+              name: Mobile PDP Test
+              image: ghcr.io/puppeteer/puppeteer:23.4.1
+              script:
+                - yarn add jest -D
+                - export DEVICE_TYPE=MOBILE
+                - export TEST_ENVIRONMENT="PRODUCTION"
+                - yarn jest tests/e2e/fixtures/products.test.js
+
+          - step:
+              name: Mobile Private Sale Login Test
+              image: ghcr.io/puppeteer/puppeteer:23.4.1
+              script:
+                - yarn add jest -D
+                - export DEVICE_TYPE=MOBILE
+                - export TEST_ENVIRONMENT="PRODUCTION"
+                - yarn jest tests/e2e/fixtures/private-sale-login.test.js
+
+          - step:
+              name: Mobile Private Sale Subscription Banner Test
+              image: ghcr.io/puppeteer/puppeteer:23.4.1
+              script:
+                - yarn add jest -D
+                - export DEVICE_TYPE=MOBILE
+                - export TEST_ENVIRONMENT="PRODUCTION"
+                - yarn jest tests/e2e/fixtures/private-sale-subscription-banner.test.js
+
+          - step:
+              name: Mobile Checkout Test
+              image: ghcr.io/puppeteer/puppeteer:23.4.1
+              script:
+                - yarn add jest -D
+                - export DEVICE_TYPE=MOBILE
+                - export TEST_ENVIRONMENT="PRODUCTION"
+                - yarn jest tests/e2e/fixtures/checkout.test.js
+      # Then, Deploy
